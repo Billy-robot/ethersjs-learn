@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+description: 项目通用规则 - ethers.js 学习项目技术栈与代码风格
+---
+
+# 项目约定
+
+- 本项目为 **ethers.js 学习项目**；技术栈以仓库根目录 **package.json** 为准：ethers v6、React 19、Vite 7。
+- 代码风格：使用 ES modules、函数式 React 组件，与现有 `src/App.jsx` 风格保持一致（如 `useState`/`useEffect`、async/await、简洁注释）。
+- 编写与 ethers/区块链相关代码时，**必须参考 ethers.js v6 官方文档**：[https://docs.ethers.org/v6/](https://docs.ethers.org/v6/)（Getting Started、API 等）；**不得使用 v5 或更早的 API 写法**（例如 `ethers.providers.JsonRpcProvider`、`ethers.utils` 等已废弃的命名空间）。

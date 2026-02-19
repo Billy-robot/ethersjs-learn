@@ -1,0 +1,14 @@
+---
+globs: "**/*.{js,jsx,ts,tsx}"
+alwaysApply: false
+description: 当涉及 ethers、provider、wallet、contract、RPC、区块链读写时应用；ethers.js v6 API 与浏览器 CORS 注意事项
+---
+
+# ethers 与 Web3 相关代码
+
+- 使用 **ethers v6** 的命名与 API，所有 API 以 [docs.ethers.org/v6](https://docs.ethers.org/v6/) 为准。常见用法示例：
+  - Provider：`ethers.JsonRpcProvider(url)`（不要用 `ethers.providers.JsonRpcProvider`）
+  - 钱包：`ethers.Wallet`、`ethers.HDNodeWallet`
+  - 合约：`new ethers.Contract(address, abi, providerOrSigner)`
+  - 工具：`ethers.formatEther` / `ethers.parseEther`、`ethers.getAddress`、`provider.getNetwork()`、`provider.resolveName(ensName)` 等
+- **浏览器环境**：直接请求外部 RPC 可能触发 CORS。优先通过 **Vite 开发代理**（如 `vite.config.js` 中 proxy `/api/eth` 到目标 RPC）访问，或使用支持 CORS 的 RPC 端点；Provider 的 URL 在开发时使用完整同源 URL（如 `window.location.origin + '/api/eth'`），因为 ethers 需要带协议的完整 URL。
